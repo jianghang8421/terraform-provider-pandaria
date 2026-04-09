@@ -16,6 +16,7 @@ type CloudCredential struct {
 	HarvesterCredentialConfig     *harvesterCredentialConfig     `json:"harvestercredentialConfig,omitempty" yaml:"harvestercredentialConfig,omitempty"`
 	LinodeCredentialConfig        *linodeCredentialConfig        `json:"linodecredentialConfig,omitempty" yaml:"linodecredentialConfig,omitempty"`
 	OpenstackCredentialConfig     *openstackCredentialConfig     `json:"openstackcredentialConfig,omitempty" yaml:"openstackcredentialConfig,omitempty"`
+	TKECredentialConfig           *tkeCredentialConfig           `json:"tkecredentialConfig,omitempty" yaml:"tkecredentialConfig,omitempty"`
 	VmwarevsphereCredentialConfig *vmwarevsphereCredentialConfig `json:"vmwarevspherecredentialConfig,omitempty" yaml:"vmwarevspherecredentialConfig,omitempty"`
 }
 
@@ -28,6 +29,7 @@ var allCloudCredentialDriverConfigFields = []string{
 	"linode_credential_config",
 	"openstack_credential_config",
 	"s3_credential_config",
+	"tke_credential_config",
 	"vsphere_credential_config"}
 
 //Schemas
@@ -116,6 +118,15 @@ func cloudCredentialFields() map[string]*schema.Schema {
 			ConflictsWith: getConflicts(allCloudCredentialDriverConfigFields, "s3_credential_config"),
 			Elem: &schema.Resource{
 				Schema: cloudCredentialS3Fields(),
+			},
+		},
+		"tke_credential_config": {
+			Type:          schema.TypeList,
+			MaxItems:      1,
+			Optional:      true,
+			ConflictsWith: getConflicts(allCloudCredentialDriverConfigFields, "tke_credential_config"),
+			Elem: &schema.Resource{
+				Schema: cloudCredentialTKEFields(),
 			},
 		},
 		"vsphere_credential_config": {
